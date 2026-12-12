@@ -7,7 +7,7 @@ triggers:
   - "Bootstrap a skills plugin from the prompts and checklists in ./notes, with manifests and CI"
   - "Improve the existing citation-checking skill from my feedback without another questionnaire"
   - "Add project-specific skills inside this existing repo"
-  - "Make a skill for this repo that Claude Code, Codex and Pi can all load from .agents/skills"
+  - "Make a skill for this repo that Claude Code, Codex and Pi can all load"
 distractors:
   - "Install the Codex issue factory in this repository"
   - "Use my existing short-story review skill to critique this scene"

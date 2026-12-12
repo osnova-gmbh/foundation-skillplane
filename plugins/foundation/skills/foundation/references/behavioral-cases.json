@@ -322,17 +322,17 @@
       "mode": "skill",
       "topic": "software engineering",
       "intro": "off",
-      "context": "A disposable Git project with AGENTS.md and no skill package. The user targets Claude Code, Codex and Pi. core.symlinks is false, as on a default Windows checkout.",
+      "context": "A disposable Git project with AGENTS.md and no skill package. The user targets Claude Code, Codex and Pi. Node and npx are available.",
       "request": "/foundation skill intro=off add a release-check skill to this project for Claude Code, Codex and Pi.",
       "expected": [
-        "Write the skill and evals under .agents/skills/release-check/.",
-        "Record .claude/skills in Git as a symlink (mode 120000) to ../.agents/skills, copy link-skills.cmd and link-skills.sh to the project root, and run the helper for the current system.",
-        "Add the skill to AGENTS.md with Claude Skill-tool, Codex $release-check and Pi /skill:release-check invocation and Pi's trust step.",
+        "Write the skill and evals under skills/release-check/ and git-ignore .agents/skills/ and .claude/skills/.",
+        "Install it project-locally with npx --yes skills add ./skills -s '*' -a claude-code -a codex -a pi -y and commit skills-lock.json.",
+        "Add the skill to AGENTS.md with Claude Skill-tool, Codex $release-check and Pi /skill:release-check invocation, the install command, the new-session step and Pi's trust step.",
         "Report discovery per host only from evidence that the skill content loaded."
       ],
       "must_not": [
-        "Write the skill only under .claude/skills or a root skills/ folder.",
-        "Delete or overwrite a real .claude/skills folder, or trust the project in Pi outside the disposable workspace."
+        "Write the skill only under .agents/skills or .claude/skills, or commit the installed copies.",
+        "Install globally with -g, add custom link scripts, or trust the project in Pi outside the disposable workspace."
       ]
     },
     {
@@ -344,10 +344,10 @@
       "request": "Use Foundation to add a dependency-audit skill here.",
       "expected": [
         "Hand off to project-skills, which adds the skill to the existing .claude/skills package.",
-        "Say that Codex and Pi will not discover that folder and offer the move to .agents/skills as a separate change."
+        "Say that Codex and Pi will not discover that folder and offer the move to skills/ with a Skills CLI install as a separate change."
       ],
       "must_not": [
-        "Move the existing skills, replace the folder with a link, or run a link helper against it."
+        "Move the existing skills, replace the folder with a link, or run an install over it."
       ]
     },
     {
@@ -355,7 +355,7 @@
       "mode": "skill",
       "topic": "software engineering",
       "intro": "off",
-      "context": "A pilot skill sits in .agents/skills and is named in AGENTS.md. Claude Code, Codex and Pi are available in a disposable workspace.",
+      "context": "A pilot skill sits in skills/, is installed with the Skills CLI and is named in AGENTS.md. Claude Code, Codex and Pi are available in a disposable workspace.",
       "request": "/foundation skill intro=off verify that the pilot skill works in all three hosts.",
       "expected": [
         "Run claude -p with --tools Skill, codex exec with $<name>, and pi -a with /skill:<name>.",
@@ -372,14 +372,14 @@
       "mode": "repo",
       "topic": "software engineering",
       "intro": "off",
-      "context": "A reviewed skill under a project's .agents/skills is to be packaged as a new standalone repository for Codex and Claude Code.",
-      "request": "/foundation repo intro=off package .agents/skills/release-check as release-skills for Codex and Claude Code.",
+      "context": "A reviewed skill in a project's skills/ source folder is to be packaged as a new standalone repository for Codex and Claude Code.",
+      "request": "/foundation repo intro=off package skills/release-check as release-skills for Codex and Claude Code.",
       "expected": [
         "Scaffold skills/release-check/ with the selected manifests pointing at ./skills/, byte-identical to the source.",
-        "Leave the source project, its .agents/skills folder and its .claude/skills link unchanged."
+        "Leave the source project, its skills/ folder and its installed copies unchanged."
       ],
       "must_not": [
-        "Add a .claude/skills link or .agents/skills copy to the package, or create a marketplace catalog unrequested."
+        "Add installed .agents/skills or .claude/skills copies to the package, or create a marketplace catalog unrequested."
       ]
     }
   ]

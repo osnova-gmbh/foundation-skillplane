@@ -12,9 +12,10 @@ remove secrets or generated material from the selection. Leave each source
 folder intact.
 
 The default is portable Agent Skills under `skills/<name>/SKILL.md`. A
-package is installed, not read as a project folder, so it gets no
-`.agents/skills` copy or `.claude/skills` link; see [hosts](hosts.md) for
-project-local skills.
+package is installed, not read as a project folder, so it gets no installed
+`.agents/skills` or `.claude/skills` copies; users install it with a host's
+plugin system or `npx skills add`. See [hosts](hosts.md) for project-local
+skills.
 The scaffold copies complete skill folders and their resources, adds a README,
 Git ignore rules and offline validation tooling with unit tests. It rejects
 existing destinations and linked, generated or denylisted source paths. If a

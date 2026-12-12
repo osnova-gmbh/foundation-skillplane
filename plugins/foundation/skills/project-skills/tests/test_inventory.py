@@ -136,20 +136,17 @@ class InventoryTests(unittest.TestCase):
         report = inventory(self.root)
         self.assertEqual(report["skills_roots"], [".claude/skills"])
 
-    def test_claude_skills_link_to_agents_skills_is_not_a_second_package(self):
+    @unittest.skipUnless(shutil.which("git"), "Git is required for worktree discovery fixtures")
+    def test_installed_skill_copies_are_not_a_second_package(self):
+        self.git("init", "-q")
+        self.write(".gitignore", ".agents/skills/\n.claude/skills/\n")
+        self.write("skills/release-check/SKILL.md", "# Release check\n")
         self.write(".agents/skills/release-check/SKILL.md", "# Release check\n")
-        (self.root / ".claude").mkdir()
-        link = self.root / ".claude" / "skills"
-        if os.name == "nt":
-            made = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(self.root / ".agents" / "skills")],
-                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
-            if made.returncode:
-                self.skipTest("Junction fixture unavailable")
-        else:
-            link.symlink_to("../.agents/skills", target_is_directory=True)
+        self.write(".claude/skills/release-check/SKILL.md", "# Release check\n")
         report = inventory(self.root)
-        self.assertEqual(report["skills_roots"], [".agents/skills"])
-        self.assertEqual([entry["path"] for entry in report["files"]], [".agents/skills/release-check/SKILL.md"])
+        self.assertEqual(report["skills_roots"], ["skills"])
+        self.assertEqual([entry["path"] for entry in report["files"] if entry["role"] == "skill"],
+                         ["skills/release-check/SKILL.md"])
 
     def test_bounded_excerpts_and_invalid_requests(self):
         self.write("README.md", "x" * 5000 + "\n" + "another line\n" * 80)

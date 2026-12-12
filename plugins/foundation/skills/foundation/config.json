@@ -3,8 +3,12 @@
   "intro": "auto",
   "revisionBudget": 3,
   "project": {
-    "skillRoot": ".agents/skills",
-    "claudeLink": ".claude/skills",
+    "sourceRoot": "skills",
+    "installCommand": "npx --yes skills add ./skills -s '*'",
+    "installRoots": [
+      ".agents/skills",
+      ".claude/skills"
+    ],
     "hosts": [
       "claude-code",
       "codex",

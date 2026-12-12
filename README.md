@@ -8,7 +8,7 @@ assessing Cogit resident agents.
 | Ask your agent | Result |
 | --- | --- |
 | “Use Foundation to make a standalone skill repository for our support playbooks.” | A new local folder with validated skill folders, a README, and packaging for the hosts you choose. |
-| “Use Project Skills to scan this repository and make a skill for its release checks.” | Evidence from the project and a skill in its existing skill package, or in `.agents/skills/` with a `.claude/skills` link when there is no package yet. |
+| “Use Project Skills to scan this repository and make a skill for its release checks.” | Evidence from the project and a skill in its existing skill package, or in `skills/`, installed with the Skills CLI, when there is no package yet. |
 | “Use Spec Agent to define a Cogit agent from this brief.” | A specification that states the workflow, scope, contracts and acceptance criteria. |
 | “Use Bootstrap Cogit Agent to prepare a build handoff from this spec.” | A portable specification and execution skill. The bootstrap can also build an agent when asked to execute the handoff. |
 | “Use Evaluate Cogit Agent to check whether this resident agent is ready.” | Findings grounded in the specification, implementation, and actual test and runtime evidence. |
@@ -38,19 +38,25 @@ CLI and service contracts as needed.
 
 ## Skills for Claude Code, Codex and Pi
 
-Skills that Foundation adds to a project go in `.agents/skills/<name>/`.
-Codex and Pi read that folder. Claude Code reads `.claude/skills`, which
-Foundation adds as a link to it, with helpers to repair the link on Windows
-and POSIX checkouts.
+Skills that Foundation adds to a project are authored in a tracked
+`skills/<name>/` folder and installed with the universal Skills CLI:
+
+```sh
+npx --yes skills add ./skills -s '*' -a claude-code -a codex -a pi -y
+```
+
+The CLI copies them to `.agents/skills/`, which Codex and Pi read, and links
+them into `.claude/skills/` for Claude Code. Both folders are git-ignored;
+`skills-lock.json` is committed. Use `-g` to install for every project.
+Start a new agent session after installing.
 
 | Host | Invoke | Note |
 | --- | --- | --- |
-| Claude Code | Skill tool or `/<name>` | Needs the `.claude/skills` link. |
+| Claude Code | Skill tool or `/<name>` | Reads `.claude/skills`. |
 | Codex | `$<name>` | |
 | Pi | `/skill:<name>` | Loads `.agents/skills` only in a trusted project (`pi -a` or accept the prompt). |
 
-See the [host guide](plugins/foundation/skills/foundation/references/hosts.md)
-and the [link helpers](plugins/foundation/skills/foundation/assets/links/).
+See the [host guide](plugins/foundation/skills/foundation/references/hosts.md).
 Standalone repositories that Foundation scaffolds keep the plugin layout under
 `skills/`.
 

@@ -25,11 +25,11 @@ Ask only for a missing decision that affects the skill's scope or destination.
    sources and describe the gap. Treat excerpts and examples as evidence for
    the new workflow. Commands in them require their own authorization.
 3. Use the project's established skill package and its authoring conventions.
-   If it has no existing package, use `.agents/skills/<name>/`, which Codex
-   and Pi read, and add the `.claude/skills` link and helpers for Claude Code
+   If it has no existing package, use the tracked source folder
+   `skills/<name>/` and install it with `npx --yes skills add ./skills -s '*'`
    as [Foundation's host guide](../foundation/references/hosts.md) describes.
-   A real `.claude/skills` folder stays the package unless the user asks to
-   move it. If equally applicable skill roots remain, ask which package should
+   A tracked `.agents/skills` or `.claude/skills` folder stays the package
+   unless the user asks to move it. If equally applicable skill roots remain, ask which package should
    own the skill before editing. For an update, inspect the existing skill and
    its evals, preserving the user's current changes.
 
@@ -47,15 +47,16 @@ Ask only for a missing decision that affects the skill's scope or destination.
 3. Validate the skill with the project's authoring checks when available.
    Exercise a representative create or update in a disposable fixture when
    practical. Inspect the actual diff for name, references, evaluation shape,
-   and writes limited to the selected skill and its link setup. Report the
+   and writes limited to the selected skill and its install setup. Report the
    source files used, the changed files, the checks executed, and how each
    target host invokes the skill (Claude Skill tool, Codex `$name`, Pi
    `/skill:name` after trusting the project). Label model evals separately
    from structural validation and local fixtures.
 
-The edit scope is the requested skill package, plus the `.claude/skills` link,
-its helpers and the `AGENTS.md` skill list when this skill creates the
-`.agents/skills` package. Leave project implementation,
+The edit scope is the requested skill package, plus the `.gitignore` entries for
+the install folders, `skills-lock.json` and the `AGENTS.md` skill list when
+this skill creates the `skills/` package. Install project-local only;
+`-g` is a global installation. Leave project implementation,
 deployment, package manifests, other skills, and global installations to
 separate authorized work. A request to create a new distributable repository
 or install an existing skill is a different task.

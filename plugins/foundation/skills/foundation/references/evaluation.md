@@ -17,7 +17,8 @@ unless `repo` mode installed one.
   skill's description or body, or read the host's own skill list. Use the
   invocations and flags in [hosts](hosts.md): `claude -p --tools Skill`
   (`--tools ""` hides skills), `codex exec` with `$<name>`, and `pi -a` with
-  `/skill:<name>` in a disposable, trusted workspace.
+  `/skill:<name>` in a disposable, trusted workspace, after installing the
+  skill with the Skills CLI and starting a new session.
 - **Behavior:** expected outputs, missing inputs, recovery, unavailable tools,
   preferences, and requests outside scope or permissions.
 - **End to end:** run at least one realistic request per skill through a real

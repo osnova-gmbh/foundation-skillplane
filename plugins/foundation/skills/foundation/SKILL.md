@@ -12,10 +12,10 @@ Choose the mode that matches the requested destination and outcome.
 
 | Mode | Use when | Result |
 | --- | --- | --- |
-| `skill` | A recurring job needs one workflow | One skill folder and evaluation cases, under `.agents/skills/` by default |
-| `library` | A topic or team needs several workflows | A skill map, a verified pilot, and the remaining agreed skills, under `.agents/skills/` by default |
+| `skill` | A recurring job needs one workflow | One skill folder and evaluation cases, under `skills/` by default |
+| `library` | A topic or team needs several workflows | A skill map, a verified pilot, and the remaining agreed skills, under `skills/` by default |
 | `repo` | The user wants a separate distributable repository or plugin | A new standalone package with its own `skills/` tree |
-| `project` | Skills should belong to an existing project or folder | Project-local skills in the existing package, else `.agents/skills/` |
+| `project` | Skills should belong to an existing project or folder | Project-local skills in the existing package, else `skills/` |
 | `improve` | The user has feedback for an existing skill | A scoped correction and regression evidence |
 
 An explicit mode wins. Packaging source notes into a separate new repository is
@@ -25,10 +25,11 @@ and hand over the selected path, requested outcome, existing guidance, target
 hosts, relevant examples, permissions, resolved intro mode and remaining
 revision budget. Use that skill for discovery and destination selection.
 
-Project-local skills default to the configured `project.skillRoot`,
-`.agents/skills/`, which Codex and Pi read directly. Claude Code reads it
-through a `.claude/skills` link. Read [hosts](references/hosts.md) for the
-layout, the link helpers, per-host invocation and Pi's trust requirement.
+Project-local skills are authored in the tracked `project.sourceRoot`,
+`skills/`, and installed for each host with `npx --yes skills add ./skills
+-s '*'` (project-local, or `-g` when the user asks). Read
+[hosts](references/hosts.md) for the layout, the install, per-host
+invocation and Pi's trust requirement.
 
 `library` runs one representative `skill` first and expands after its pilot
 passes. Use `repo` after the library when the user asks to package it. A child
@@ -64,7 +65,7 @@ safe inputs before ingesting material.
   trigger-bearing description of 30–1024 characters, and `evals.yaml`.
   Keep the entrypoint under the configured line budget and link only
   supporting resources the procedure uses. When the skill lands in a
-  project, add the Claude Code link and helpers unless the project has them.
+  project, git-ignore the install folders and install it with the CLI.
 - **Library.** Map the smallest coherent set of workflows, including handoffs
   and failures. Start with the configured size range unless the brief
   justifies a smaller or larger set. Use one representative pilot. Run its available structure
@@ -89,8 +90,8 @@ configured revision budget and report unchanged blockers with their evidence.
 
 Report the destination, skills and generated files, checked behavior per
 host, unexecuted checks, and any assumptions that affect use. For
-project-local skills, state how each target host invokes them and any link
-or trust step the user must take. For standalone
+project-local skills, state how each target host invokes them, the install
+command, and the new-session and trust steps the user must take. For standalone
 packaging, identify the selected host manifests and optional CI. Obtain
 separate authorization before creating a remote, pushing, publishing, or
 installing into a global host location.
