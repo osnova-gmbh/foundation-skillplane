@@ -2,6 +2,15 @@
   "override": ".foundation.json",
   "intro": "auto",
   "revisionBudget": 3,
+  "project": {
+    "skillRoot": ".agents/skills",
+    "claudeLink": ".claude/skills",
+    "hosts": [
+      "claude-code",
+      "codex",
+      "pi"
+    ]
+  },
   "repository": {
     "hosts": [],
     "initialVersion": "0.1.0",

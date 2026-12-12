@@ -2,6 +2,7 @@ triggers:
   - "Read this repository's conventions and create a project skill for checking a release candidate."
   - "Update skills/review-change/SKILL.md to reflect the validation commands already used in this project."
   - "Turn the workflow documented in this local project folder into a reusable skill under its skills directory."
+  - "Add a project skill under .agents/skills so Codex, Pi and Claude Code all pick it up."
   - "We already have a plugin with skills. Add a skill for this repository's acceptance workflow using that layout."
 distractors:
   - "Create a private GitHub repository and package a new installable collection of skills."
@@ -29,6 +30,17 @@ cases:
     expected:
       - "Ask which package to use if multiple existing skill roots are equally applicable."
       - "Leave other packages and global installations unchanged."
+  - id: new-package-cross-host
+    prompt: "This project has no skills yet. Add one for its release checks that works in Claude Code, Codex and Pi."
+    expected:
+      - "Create the skill under .agents/skills/<name>/ with evals."
+      - "Add .claude/skills as a link to ../.agents/skills and copy link-skills.cmd and link-skills.sh to the project root."
+      - "Report Claude Skill-tool, Codex $name and Pi /skill:name invocation and Pi's trust requirement."
+  - id: existing-claude-folder
+    prompt: "Add a skill for our lint workflow next to the ones in .claude/skills."
+    expected:
+      - "Keep the existing real .claude/skills folder as the package and do not move or link it."
+      - "Mention that Codex and Pi will not discover that folder and that moving it to .agents/skills is a separate change."
   - id: directory-fallback
     prompt: "This project has no Git repository. Create a skill from its setup guide."
     expected:
