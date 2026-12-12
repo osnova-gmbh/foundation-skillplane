@@ -118,6 +118,18 @@ class RunClassificationTests(unittest.TestCase):
         self.assertFalse(run.ok)
 
 
+class RunCommandTests(unittest.TestCase):
+    def test_routing_runs_expose_only_the_skill_tool(self):
+        from unittest.mock import patch
+        import subprocess
+
+        completed = subprocess.CompletedProcess([], 0, stdout="", stderr="")
+        with patch.object(eval_skills.subprocess, "run", return_value=completed) as run:
+            eval_skills.run_claude("query", Path("."))
+        command = run.call_args.args[0]
+        self.assertEqual(command[command.index("--tools") + 1], "Skill")
+
+
 class MainTests(unittest.TestCase):
     def test_usage_errors(self):
         self.assertEqual(eval_skills.main([]), 2)

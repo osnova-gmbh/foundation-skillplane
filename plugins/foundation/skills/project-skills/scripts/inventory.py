@@ -47,7 +47,7 @@ ROLE_ORDER = {
          "deployment", "documentation", "example", "automation", "source"),
     )
 }
-SKILL_ROOTS = {("skills",), (".agents", "skills"), (".codex", "skills")}
+SKILL_ROOTS = {("skills",), (".agents", "skills"), (".claude", "skills"), (".codex", "skills")}
 
 
 class InventoryError(Exception):

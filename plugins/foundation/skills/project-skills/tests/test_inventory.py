@@ -131,6 +131,26 @@ class InventoryTests(unittest.TestCase):
         with self.assertRaises(Excluded):
             read_text(self.root, "docs/README.md")
 
+    def test_real_claude_skills_folder_is_an_existing_package(self):
+        self.write(".claude/skills/lint-check/SKILL.md", "# Lint check\n")
+        report = inventory(self.root)
+        self.assertEqual(report["skills_roots"], [".claude/skills"])
+
+    def test_claude_skills_link_to_agents_skills_is_not_a_second_package(self):
+        self.write(".agents/skills/release-check/SKILL.md", "# Release check\n")
+        (self.root / ".claude").mkdir()
+        link = self.root / ".claude" / "skills"
+        if os.name == "nt":
+            made = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(self.root / ".agents" / "skills")],
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+            if made.returncode:
+                self.skipTest("Junction fixture unavailable")
+        else:
+            link.symlink_to("../.agents/skills", target_is_directory=True)
+        report = inventory(self.root)
+        self.assertEqual(report["skills_roots"], [".agents/skills"])
+        self.assertEqual([entry["path"] for entry in report["files"]], [".agents/skills/release-check/SKILL.md"])
+
     def test_bounded_excerpts_and_invalid_requests(self):
         self.write("README.md", "x" * 5000 + "\n" + "another line\n" * 80)
         report = inventory(self.root, ["README.md"])

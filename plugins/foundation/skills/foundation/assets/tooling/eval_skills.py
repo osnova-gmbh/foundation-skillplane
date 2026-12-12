@@ -2,8 +2,8 @@
 """Evaluate skill trigger matching via evals.yaml files.
 
 For each skill with an evals.yaml, runs trigger and distractor queries against
-`claude --print --output-format stream-json` with the checkout's plugin loaded
-through `--plugin-dir`, and asserts that triggers activate the skill while
+`claude --print --output-format stream-json --tools Skill` with the checkout's
+plugin loaded through `--plugin-dir`, and asserts that triggers activate the skill while
 distractors do not.
 
 Activation is detected from structured evidence only: an assistant `tool_use`
@@ -173,6 +173,9 @@ def run_claude(
         "--verbose",
         "--max-turns",
         str(max_turns),
+        # Routing needs only the Skill tool. An empty tool list hides skills.
+        "--tools",
+        "Skill",
         "--plugin-dir",
         str(plugin_dir),
         query,
