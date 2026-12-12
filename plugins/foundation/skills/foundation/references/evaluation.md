@@ -11,8 +11,20 @@ unless `repo` mode installed one.
 - **Selection:** realistic trigger prompts plus adjacent/unrelated distractors.
   In this repository use `evals.yaml` with `triggers` and `distractors` lists
   (`skill.minTriggers` / `skill.minDistractors` in `config.json`).
+- **Discovery (project-local skills):** prove on each target host that the
+  skill's content is loaded, not only its name. Skill names listed in
+  `AGENTS.md` fool name-only checks. Ask for a phrase that appears only in the
+  skill's description or body, or read the host's own skill list. Use the
+  invocations and flags in [hosts](hosts.md): `claude -p --tools Skill`
+  (`--tools ""` hides skills), `codex exec` with `$<name>`, and `pi -a` with
+  `/skill:<name>` in a disposable, trusted workspace.
 - **Behavior:** expected outputs, missing inputs, recovery, unavailable tools,
   preferences, and requests outside scope or permissions.
+- **End to end:** run at least one realistic request per skill through a real
+  host and judge the output and diff. Trigger-routing fixtures can pass while
+  a real run skips the skill. Record the host, version and command. When a host
+  fails for reasons outside the skill, such as a sandbox error, record it as
+  blocked and run the case on another target host.
 - **Composition:** pass actual outputs between dependent skills and verify
   their interpretation, including failure and completion evidence.
 - **User fit:** compare against authorized examples or a user-approved rubric.

@@ -26,5 +26,24 @@ blobs as the copy source. The original entrypoint's SHA-256 was
   separately. Inherited organizational contacts, CODEOWNERS and Factory CI
   are outside the extracted package.
 
+## Cross-host project skills
+
+Project-local skills default to `.agents/skills/`, with a `.claude/skills`
+link for Claude Code. The layout, host behavior and link helper follow a
+local verification on Windows in the `printerfuck` project at commits
+`63db95a` and `21ff463`, where Codex `exec`, trusted Pi and Claude Code
+loaded the same `.agents/skills` folder.
+
+- **Prompt and documentation.** `SKILL.md`, the host guide, the evaluation
+  guide and the project-skills procedure name the new default, per-host
+  invocation, Pi's trust requirement and content-based discovery checks.
+- **Code.** `assets/links/link-skills.cmd` is that project's tested
+  `link-skills.cmd` with an extended header. `link-skills.sh` is a new POSIX
+  equivalent. The project inventory also recognizes `.claude/skills` as a
+  skill root.
+- **Configuration.** `config.json` gains `project.skillRoot`,
+  `project.claudeLink` and `project.hosts`. Standalone `repo` packaging is
+  unchanged.
+
 The source has no tracked root license. This document records attribution
 and source history without making a new licensing claim.
