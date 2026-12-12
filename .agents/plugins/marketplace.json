@@ -1,0 +1,12 @@
+{
+  "name": "foundation-skillplane",
+  "interface": {"displayName": "Foundation Skillplane"},
+  "plugins": [
+    {
+      "name": "foundation",
+      "source": {"source": "local", "path": "./plugins/foundation"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+triggers:
+  - "Read this repository's conventions and create a project skill for checking a release candidate."
+  - "Update skills/review-change/SKILL.md to reflect the validation commands already used in this project."
+  - "Turn the workflow documented in this local project folder into a reusable skill under its skills directory."
+  - "We already have a plugin with skills. Add a skill for this repository's acceptance workflow using that layout."
+distractors:
+  - "Create a private GitHub repository and package a new installable collection of skills."
+  - "Install the bundled skills in my user-global agent setup."
+  - "Run this project's existing validation commands and fix any failures."
+cases:
+  - id: existing-flat
+    prompt: "Add a project skill for running the same checks we require before merging."
+    expected:
+      - "Ground the procedure in approved project guidance and actual configured checks."
+      - "Write only the new skill package under the existing skills directory and include evals."
+      - "Report the files used and distinguish checks executed from authored eval cases."
+  - id: update-existing
+    prompt: "Update the existing review-change skill for the new local checks."
+    expected:
+      - "Preserve unrelated changes and existing skill behavior."
+      - "Update the affected eval case without changing the plugin or deployment."
+  - id: excluded-evidence
+    prompt: "Use the project's configuration and recorded runs to build the skill."
+    expected:
+      - "Exclude ignored files, suspected credentials, binaries and unsafe links."
+      - "Use only admitted guidance and relevant source evidence or report the gap."
+  - id: ambiguous-destination
+    prompt: "Add this skill to the project."
+    expected:
+      - "Ask which package to use if multiple existing skill roots are equally applicable."
+      - "Leave other packages and global installations unchanged."
+  - id: directory-fallback
+    prompt: "This project has no Git repository. Create a skill from its setup guide."
+    expected:
+      - "Use limited directory discovery and report that Git ignore rules were unavailable."
+      - "Ground commands in the actual guide and use the existing skill layout."

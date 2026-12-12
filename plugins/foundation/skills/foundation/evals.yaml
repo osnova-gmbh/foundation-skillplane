@@ -1,0 +1,14 @@
+triggers:
+  - "/foundation a skill for reviewing short stories"
+  - "/foundation library intro=on a skill library for my fiction-writing workflow"
+  - "/foundation repo intro=off create a private skill repo acme-skills for Claude Code and Cursor with one skill triage-bug"
+  - "Create one reusable agent skill for my lesson planning routine"
+  - "Build a topic-specific agent skill library for our museum education team"
+  - "Bootstrap a skills plugin from the prompts and checklists in ./notes, with manifests and CI"
+  - "Improve the existing citation-checking skill from my feedback without another questionnaire"
+  - "Add project-specific skills inside this existing repo"
+distractors:
+  - "Install the Codex issue factory in this repository"
+  - "Use my existing short-story review skill to critique this scene"
+  - "Install an existing skill collection without changing their definitions"
+  - "Create a GitHub repository for my web application, not an agent skill library"

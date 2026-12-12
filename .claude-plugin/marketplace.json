@@ -1,0 +1,12 @@
+{
+  "name": "foundation-skillplane",
+  "owner": {"name": "Foundation Skillplane maintainers"},
+  "plugins": [
+    {
+      "name": "foundation",
+      "source": "./plugins/foundation",
+      "version": "0.1.0",
+      "description": "Create skill repositories and project skills. Specify, bootstrap, and evaluate Cogit agents."
+    }
+  ]
+}

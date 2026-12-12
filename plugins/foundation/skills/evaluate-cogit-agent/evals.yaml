@@ -1,0 +1,9 @@
+triggers:
+  - "Evaluate this implemented Cogit resident agent against its specification, repository and execution receipts."
+  - "Check whether the Cogit claims agent is ready for acceptance. Its local tests passed and I have the Runtime and AgentDB receipts."
+  - "Assess the real intake, permission denials and restart behavior of this Cogit resident. Separate what we tested locally from what ran on the target."
+  - "Review these live model receipts and tell me whether they qualify our resident's required provider and reasoning profile."
+distractors:
+  - "Write a specification for a new Cogit resident agent from this business brief."
+  - "Bootstrap and implement a new Cogit resident repository from this approved specification."
+  - "Assess the code quality of an unrelated React website."
