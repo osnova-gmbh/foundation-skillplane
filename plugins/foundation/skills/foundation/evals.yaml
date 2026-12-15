@@ -9,7 +9,7 @@ triggers:
   - "Add project-specific skills inside this existing repo"
   - "Make a skill for this repo that Claude Code, Codex and Pi can all load"
 distractors:
-  - "Install the Codex issue factory in this repository"
+  - "Run the existing release-checking skill in this repository"
   - "Use my existing short-story review skill to critique this scene"
   - "Install an existing skill collection without changing their definitions"
   - "Create a GitHub repository for my web application, not an agent skill library"

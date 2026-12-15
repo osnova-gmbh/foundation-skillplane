@@ -1,9 +1,0 @@
-triggers:
-  - "Create a Cogit agent specification from this settled business scope."
-  - "Spec the resident agent: its actions, state, identity, SDK and Runtime boundaries."
-  - "Revise our agent specification for a local API-key MVP without adding cloud productization."
-  - "Write a Cogit resident-agent implementation specification another coding agent can use in an empty repository."
-distractors:
-  - "Bootstrap the template and implement the already specified agent now."
-  - "Specify a generic Android product with no Cogit agent."
-  - "Write a feature specification for one button in the existing UI."
