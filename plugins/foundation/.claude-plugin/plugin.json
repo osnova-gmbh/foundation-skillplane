@@ -1,5 +1,5 @@
 {
   "name": "foundation",
   "version": "0.1.0",
-  "description": "Create skill repositories and project skills. Specify, bootstrap, and evaluate Cogit agents."
+  "description": "Create skill repositories and project skills with Python validation and evaluation tooling."
 }

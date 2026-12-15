@@ -95,5 +95,3 @@ command, and the new-session and trust steps the user must take. For standalone
 packaging, identify the selected host manifests and optional CI. Obtain
 separate authorization before creating a remote, pushing, publishing, or
 installing into a global host location.
-
-[Source and adaptation notes](references/provenance.md)

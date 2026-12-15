@@ -2,12 +2,12 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "foundation",
   "version": "0.1.0",
-  "description": "Create skill repositories and project skills. Specify, bootstrap, and evaluate Cogit agents.",
+  "description": "Create skill repositories and project skills with Python validation and evaluation tooling.",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Foundation Skillplane",
-        "shortDescription": "Build agent skills and evaluate Cogit agents",
+        "shortDescription": "Create and validate agent skills",
         "category": "Developer Tools"
       }
     }
