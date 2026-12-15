@@ -69,3 +69,7 @@ python tooling/check.py
 This runs offline packaging checks, validates both skills and their evaluation
 fixtures, and runs all bundled tooling, scanner and scaffolding regression
 tests. Fixture validation is separate from an assistant actually using a skill.
+
+## License
+
+Licensed under the [MIT License](LICENSE). Copyright (c) 2026 OSNOVA GmbH.
