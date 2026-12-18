@@ -1,4 +1,4 @@
-# Foundation Skillplane
+# foundation.skillplane
 
 Foundation is a standalone library for authoring agent skills, with Python
 validation and evaluation tooling.
@@ -18,7 +18,7 @@ for an existing project.
 
 You can point your assistant at a `SKILL.md` in this checkout. For repeated
 use in Codex, add this checkout as a local marketplace and choose
-**Foundation Skillplane** in Plugins.
+**foundation.skillplane** in Plugins.
 
 ```powershell
 codex plugin marketplace add (Get-Location).Path
